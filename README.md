@@ -38,6 +38,7 @@
 | VS Code, Antigravity and other VS Code forks | [ports/vscode](ports/vscode/README.md) |
 | COSMIC desktop | [ports/cosmic](ports/cosmic/README.md) |
 | COSMIC Terminal | [ports/cosmic-term](ports/cosmic-term/README.md) |
+| zsh | [ports/zsh](ports/zsh/README.md) |
 | fish | [ports/fish](ports/fish/README.md) |
 | starship | [ports/starship](ports/starship/README.md) |
 | btop | [ports/btop](ports/btop/README.md) |
@@ -45,6 +46,8 @@
 | delta | [ports/delta](ports/delta/README.md) |
 | fzf | [ports/fzf](ports/fzf/README.md) |
 | eza | [ports/eza](ports/eza/README.md) |
+| yazi | [ports/yazi](ports/yazi/README.md) |
+| lazygit | [ports/lazygit](ports/lazygit/README.md) |
 | Neovim | [ports/nvim](ports/nvim/README.md) |
 | micro | [ports/micro](ports/micro/README.md) |
 | Zed | [ports/zed](ports/zed/README.md) |

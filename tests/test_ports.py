@@ -115,6 +115,16 @@ class Shell(unittest.TestCase):
             for k, n in expect.items():
                 self.assertRegex(t, rf"fish_color_{k} {C[n][1:]}\n", f)
 
+    def test_zsh(self):
+        t = (ROOT / "ports/zsh/nagi.zsh").read_text()
+        for k, n in dict(command="kori", builtin="kori", comment="hai").items():
+            self.assertIn(f"[{k}]='fg={C[n]}'\n", t)
+        self.assertIn(f"[unknown-token]='fg={C['beni']}'", t)
+        self.assertIn(f"[single-quoted-argument]='fg={C['take']}'", t)
+        self.assertIn(f"AUTOSUGGEST_HIGHLIGHT_STYLE='fg={C['suna']}'", t)
+        self.assertIn(f"38;2;{derived('beni | ansi')}m%}}no matches", t)
+        self.assertNotIn("{{", t)
+
     def test_starship(self):
         import tomllib
         pal = tomllib.loads((ROOT / "ports/starship/palette.toml").read_text())["palettes"]["nagi"]
@@ -157,6 +167,28 @@ class Cli(unittest.TestCase):
         t = (ROOT / "ports/eza/theme.yml").read_text()
         self.assertIn(f'directory: {{foreground: "{C["kori"]}", is_bold: true}}', t)
         self.assertNotIn("{{", t)
+
+    def test_yazi(self):
+        import tomllib
+        for f, pal in (("nagi.toml", "palette.json"), ("nagi-asa.toml", "palette-asa.json")):
+            c = load_palette(ROOT / pal)
+            t = tomllib.loads((ROOT / "ports/yazi" / f).read_text())
+            self.assertEqual(t["app"]["overall"], {"fg": c["yuki"], "bg": c["umi"]}, f)
+            self.assertEqual(t["mgr"]["cwd"]["fg"], c["kori"], f)
+            self.assertEqual(t["mgr"]["marker_cut"]["fg"], c["beni"], f)
+            self.assertEqual(t["notify"]["title_error"]["fg"], c["beni"], f)
+            self.assertEqual({k: t["git"][k]["fg"] for k in ("unstaged", "added", "deleted")},
+                             {"unstaged": c["kin"], "added": c["take"], "deleted": c["beni"]}, f)
+            self.assertEqual(t["filetype"]["rules"][-1], {"url": "*/", "fg": c["kori"], "bold": True}, f)
+
+    def test_lazygit(self):
+        for f, pal in (("nagi.yml", "palette.json"), ("nagi-asa.yml", "palette-asa.json")):
+            c = load_palette(ROOT / pal)
+            t = (ROOT / "ports/lazygit" / f).read_text()
+            self.assertIn("gui:\n  theme:\n", t)  # nagi's sync-theme renames this block per variant
+            for k, n in dict(activeBorderColor="kori", inactiveBorderColor="suna", selectedLineBgColor="iwa",
+                             unstagedChangesColor="kin", defaultFgColor="yuki").items():
+                self.assertIn(f'    {k}:\n      - "{c[n]}"\n', t, f"{f}: {k}")
 
 
 

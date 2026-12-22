@@ -1,0 +1,31 @@
+# 凪 Nagi for lazygit: merge into ~/.config/lazygit/config.yml
+gui:
+  theme:
+    activeBorderColor:
+      - "#a2c9fd"
+      - bold
+    inactiveBorderColor:
+      - "#5f6773"
+    searchingActiveBorderColor:
+      - "#e8c98a"
+      - bold
+    optionsTextColor:
+      - "#8d9199"
+    selectedLineBgColor:
+      - "#1c2633"
+    inactiveViewSelectedLineBgColor:
+      - "#141c26"
+    cherryPickedCommitFgColor:
+      - "#0a131d"
+    cherryPickedCommitBgColor:
+      - "#7fc4c0"
+    markedBaseCommitFgColor:
+      - "#0a131d"
+    markedBaseCommitBgColor:
+      - "#e8c98a"
+    unstagedChangesColor:
+      - "#e8c98a"
+    defaultFgColor:
+      - "#e1e2e8"
+    authorColors:
+      "*": "#bbc7db"

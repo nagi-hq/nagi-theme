@@ -1,0 +1,122 @@
+# 凪 {{ name }} for yazi: put in ~/.config/yazi/flavors/{{ slug }}.yazi/flavor.toml
+
+[app]
+overall = { fg = "{{ yuki }}", bg = "{{ umi }}" }
+
+[mgr]
+cwd = { fg = "{{ kori }}", bold = true }
+find_keyword = { fg = "{{ kin }}", bold = true, underline = true }
+find_position = { fg = "{{ fuji }}", bold = true }
+symlink_target = { fg = "{{ hai }}", italic = true }
+marker_copied = { fg = "{{ take }}", bg = "{{ take }}" }
+marker_cut = { fg = "{{ beni }}", bg = "{{ beni }}" }
+marker_marked = { fg = "{{ mizu }}", bg = "{{ mizu }}" }
+marker_selected = { fg = "{{ kori }}", bg = "{{ kori }}" }
+count_copied = { fg = "{{ umi }}", bg = "{{ take }}" }
+count_cut = { fg = "{{ umi }}", bg = "{{ beni }}" }
+count_selected = { fg = "{{ umi }}", bg = "{{ kori }}" }
+border_style = { fg = "{{ kiri }}" }
+
+[tabs]
+active = { fg = "{{ umi }}", bg = "{{ kori }}", bold = true }
+inactive = { fg = "{{ hai }}", bg = "{{ kage }}" }
+
+[mode]
+normal_main = { fg = "{{ umi }}", bg = "{{ kori }}", bold = true }
+normal_alt = { fg = "{{ kori }}", bg = "{{ iwa }}" }
+select_main = { fg = "{{ umi }}", bg = "{{ fuji }}", bold = true }
+select_alt = { fg = "{{ fuji }}", bg = "{{ iwa }}" }
+unset_main = { fg = "{{ umi }}", bg = "{{ sabi }}", bold = true }
+unset_alt = { fg = "{{ sabi }}", bg = "{{ iwa }}" }
+
+[indicator]
+parent = { fg = "{{ yuki }}", bg = "{{ iwa }}" }
+current = { fg = "{{ yuki }}", bg = "{{ iwa }}", bold = true }
+preview = { fg = "{{ yuki }}", bg = "{{ kage }}" }
+
+[status]
+overall = { fg = "{{ shimo }}", bg = "{{ yoru }}" }
+perm_sep = { fg = "{{ suna }}" }
+perm_type = { fg = "{{ kori }}" }
+perm_read = { fg = "{{ kin }}" }
+perm_write = { fg = "{{ sabi }}" }
+perm_exec = { fg = "{{ take }}" }
+progress_label = { fg = "{{ yuki }}", bold = true }
+progress_normal = { fg = "{{ kori }}", bg = "{{ iwa }}" }
+progress_error = { fg = "{{ beni }}", bg = "{{ iwa }}" }
+
+[which]
+mask = { bg = "{{ kumo }}" }
+border = { fg = "{{ kori }}" }
+cand = { fg = "{{ kori }}" }
+rest = { fg = "{{ suna }}" }
+desc = { fg = "{{ shimo }}" }
+separator_style = { fg = "{{ suna }}" }
+
+[confirm]
+border = { fg = "{{ kori }}" }
+title = { fg = "{{ kori }}", bold = true }
+body = { fg = "{{ yuki }}" }
+list = { fg = "{{ shimo }}" }
+btn_yes = { fg = "{{ umi }}", bg = "{{ kori }}", bold = true }
+btn_no = { fg = "{{ shimo }}" }
+
+[spot]
+border = { fg = "{{ kori }}" }
+title = { fg = "{{ kori }}", bold = true }
+tbl_col = { fg = "{{ kori }}" }
+tbl_cell = { fg = "{{ umi }}", bg = "{{ kori }}" }
+
+[notify]
+title_info = { fg = "{{ kori }}" }
+title_warn = { fg = "{{ kin }}" }
+title_error = { fg = "{{ beni }}" }
+
+[pick]
+border = { fg = "{{ kori }}" }
+active = { fg = "{{ kori }}", bold = true }
+inactive = { fg = "{{ shimo }}" }
+
+[input]
+border = { fg = "{{ kori }}" }
+title = { fg = "{{ kori }}" }
+value = { fg = "{{ yuki }}" }
+selected = { fg = "{{ yuki }}", bg = "{{ iwa }}" }
+
+[cmp]
+border = { fg = "{{ kori }}" }
+active = { fg = "{{ yuki }}", bg = "{{ iwa }}" }
+inactive = { fg = "{{ shimo }}" }
+
+[tasks]
+border = { fg = "{{ kori }}" }
+title = { fg = "{{ kori }}" }
+hovered = { fg = "{{ kori }}", bold = true }
+
+[help]
+border = { fg = "{{ kori }}" }
+chord = { fg = "{{ kori }}" }
+action = { fg = "{{ shimo }}" }
+hovered = { fg = "{{ yuki }}", bg = "{{ iwa }}", bold = true }
+
+[git]
+unknown = { fg = "{{ suna }}" }
+ignored = { fg = "{{ suna }}" }
+untracked = { fg = "{{ mizu }}" }
+unstaged = { fg = "{{ kin }}" }
+staged = { fg = "{{ take }}" }
+added = { fg = "{{ take }}" }
+deleted = { fg = "{{ beni }}" }
+updated = { fg = "{{ sabi }}" }
+clean = { fg = "{{ suna }}" }
+
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "{{ mizu }}" },
+  { mime = "**/{audio,video}/*", fg = "{{ fuji }}" },
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "{{ sabi }}" },
+  { mime = "**/application/{pdf,doc,rtf}", fg = "{{ kasumi }}" },
+  { url = "*", is = "orphan", fg = "{{ beni }}" },
+  { url = "*", is = "exec", fg = "{{ take }}" },
+  { url = "*/", fg = "{{ kori }}", bold = true },
+]
