@@ -46,7 +46,9 @@
 | fzf | [ports/fzf](ports/fzf/README.md) |
 | eza | [ports/eza](ports/eza/README.md) |
 | Neovim | [ports/nvim](ports/nvim/README.md) |
+| micro | [ports/micro](ports/micro/README.md) |
 | Zed | [ports/zed](ports/zed/README.md) |
+| opencode | [ports/opencode](ports/opencode/README.md) |
 | kitty | [ports/kitty](ports/kitty/README.md) |
 | Alacritty | [ports/alacritty](ports/alacritty/README.md) |
 | Ghostty | [ports/ghostty](ports/ghostty/README.md) |

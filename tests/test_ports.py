@@ -199,6 +199,33 @@ class Apps(unittest.TestCase):
         self.assertIn(f'kori = "{C["kori"]}"', t)
         self.assertIn('Comment = { fg = c.hai, italic = true }', t)
 
+    def test_opencode(self):
+        # Every color opencode requires; one missing key and it rejects the whole theme.
+        required = """primary secondary accent error warning success info text textMuted background backgroundPanel
+            backgroundElement border borderActive diffAdded diffRemoved diffContext diffHunkHeader diffHighlightAdded
+            diffHighlightRemoved diffAddedBg diffRemovedBg diffContextBg diffLineNumber diffAddedLineNumberBg
+            diffRemovedLineNumberBg markdownText markdownHeading markdownLink markdownLinkText markdownCode
+            markdownBlockQuote markdownEmph markdownStrong markdownHorizontalRule markdownListItem
+            markdownListEnumeration markdownImage markdownImageText markdownCodeBlock syntaxComment syntaxKeyword
+            syntaxFunction syntaxVariable syntaxString syntaxNumber syntaxType syntaxOperator syntaxPunctuation""".split()
+        for f in ("nagi.json", "nagi-asa.json"):
+            t = json.loads((ROOT / "ports/opencode" / f).read_text())["theme"]
+            self.assertEqual(set(required) - set(t), set(), f)
+            for k, v in t.items():
+                self.assertRegex(v, r"^#[0-9a-f]{6}$", f"{f}: {k}")
+        t = json.loads((ROOT / "ports/opencode/nagi.json").read_text())["theme"]
+        for k, n in dict(background="umi", primary="kori", error="beni", success="take", warning="kin",
+                         syntaxKeyword="fuji", syntaxString="take", syntaxNumber="kin", syntaxFunction="mizu",
+                         syntaxType="kasumi", syntaxComment="hai").items():
+            self.assertEqual(t[k], C[n], k)
+
+    def test_micro(self):
+        t = (ROOT / "ports/micro/nagi.micro").read_text()
+        for k, v in {"default": f"{C['yuki']},{C['umi']}", "comment": f"italic {C['hai']}", "statement": C["fuji"],
+                     "constant": C["kin"], "constant.string": C["take"], "identifier": C["mizu"], "type": C["kasumi"],
+                     "error": C["beni"], "line-number": C["suna"]}.items():
+            self.assertIn(f'color-link {k} "{v}"\n', t)
+
 
 class Asa(unittest.TestCase):
     def test_vscode_light(self):
