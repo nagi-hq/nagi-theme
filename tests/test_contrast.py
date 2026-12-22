@@ -1,5 +1,6 @@
 """WCAG contrast: every text color must stay readable on every Nagi background."""
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -42,6 +43,31 @@ class Contrast(unittest.TestCase):
             for fg in DIM:
                 for bg in ("yoru", "umi", "kumo"):
                     self.assertGreaterEqual(contrast(pal[fg], pal[bg]), 3.0, f"{v}: {fg} on {bg}")
+
+    def test_opencode_diffs_are_readable(self):
+        for f in ("nagi.json", "nagi-asa.json"):
+            t = json.loads((ROOT / "ports/opencode" / f).read_text())["theme"]
+            for bg in ("diffAddedBg", "diffRemovedBg", "diffContextBg", "diffAddedLineNumberBg", "diffRemovedLineNumberBg"):
+                for fg in [k for k in t if k.startswith("syntax")] + ["diffAdded", "diffRemoved", "diffContext", "diffLineNumber"]:
+                    self.assertGreaterEqual(contrast(t[fg], t[bg]), 4.5, f"{f}: {fg} on {bg}")
+
+    def test_nvim_and_delta_diffs_are_readable(self):
+        code = ["hai", "shimo", "yuki", "kasumi", "mizu", "take", "kin", "sabi", "fuji"]
+        for v, pal in VARIANTS.items():
+            nvim = (ROOT / f"ports/nvim/colors/{v}.lua").read_text()
+            delta = (ROOT / f"ports/delta/{v}.gitconfig").read_text()
+            lines = re.findall(r'(?:add|del|chg) = "(#\w+)"', nvim) + re.findall(r'syntax "(#\w+)"', delta)
+            self.assertEqual(len(lines), 7, v)  # nvim add, del, chg; delta minus, plus, two kinds of moved line
+            for bg in lines:
+                for fg in code:
+                    self.assertGreaterEqual(contrast(pal[fg], bg), 4.5, f"{v}: {fg} on {bg}")
+            # Changed words sit on a stronger color, so they use plain text instead of syntax colors.
+            self.assertIn("DiffText = { fg = c.yuki, bg = c.text }", nvim)
+            words = re.findall(r'\btext = "(#\w+)"', nvim) + re.findall(r'emph-style = "#\w+" "(#\w+)"', delta)
+            self.assertEqual(len(words), 3, v)
+            for bg in words:
+                self.assertGreaterEqual(contrast(pal["yuki"], bg), 4.5, f"{v}: yuki on {bg}")
+            self.assertEqual(set(re.findall(r'emph-style = "(#\w+)"', delta)), {pal["yuki"]})
 
     def test_asa_code_is_aaa_on_editor(self):
         a = VARIANTS["nagi-asa"]

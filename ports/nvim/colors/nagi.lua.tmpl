@@ -10,7 +10,7 @@ local c = {
   kiri = "{{ kiri }}", suna = "{{ suna }}", hai = "{{ hai }}", shimo = "{{ shimo }}", yuki = "{{ yuki }}",
   shiro = "{{ shiro }}", kori = "{{ kori }}", sora = "{{ sora }}", kasumi = "{{ kasumi }}", mizu = "{{ mizu }}",
   take = "{{ take }}", kin = "{{ kin }}", sabi = "{{ sabi }}", beni = "{{ beni }}", fuji = "{{ fuji }}",
-  add = "{{ take | mix umi 0.82 }}", del = "{{ beni | mix umi 0.82 }}", chg = "{{ kin | mix umi 0.85 }}",
+  add = "{{ take | mix umi 0.87 }}", del = "{{ beni | mix umi 0.87 }}", chg = "{{ kin | mix umi 0.87 }}",
   text = "{{ kin | mix umi 0.6 }}",
 }
 
@@ -63,7 +63,7 @@ local hl = {
   DiffAdd = { bg = c.add },
   DiffDelete = { bg = c.del },
   DiffChange = { bg = c.chg },
-  DiffText = { bg = c.text },
+  DiffText = { fg = c.yuki, bg = c.text },
   -- syntax
   Comment = { fg = c.hai, italic = true },
   Constant = { fg = c.kin },

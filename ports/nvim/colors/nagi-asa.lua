@@ -10,7 +10,7 @@ local c = {
   kiri = "#b8c1cd", suna = "#5b5f67", hai = "#51545b", shimo = "#28313d", yuki = "#141c26",
   shiro = "#070e16", kori = "#205397", sora = "#295da3", kasumi = "#3c547c", mizu = "#2a5a57",
   take = "#2b5d3b", kin = "#6b4e15", sabi = "#854017", beni = "#982d20", fuji = "#713c90",
-  add = "#d0dad8", del = "#e3d2d3", chg = "#dfddd8",
+  add = "#dae2e1", del = "#e8dcde", chg = "#e2e0dc",
   text = "#bdb39e",
 }
 
@@ -63,7 +63,7 @@ local hl = {
   DiffAdd = { bg = c.add },
   DiffDelete = { bg = c.del },
   DiffChange = { bg = c.chg },
-  DiffText = { bg = c.text },
+  DiffText = { fg = c.yuki, bg = c.text },
   -- syntax
   Comment = { fg = c.hai, italic = true },
   Constant = { fg = c.kin },

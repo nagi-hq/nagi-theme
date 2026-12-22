@@ -6,11 +6,11 @@
 [delta "nagi"]
     syntax-theme = Nagi
     dark = true
-    minus-style = syntax "#363037"
-    minus-emph-style = syntax "#6c5356"
-    plus-style = syntax "#253637"
-    plus-emph-style = syntax "#466058"
-    map-styles = bold purple => syntax "#3d3e4f", bold cyan => syntax "#273f46"
+    minus-style = syntax "#2a282f"
+    minus-emph-style = "#e1e2e8" "#6c5356"
+    plus-style = syntax "#1d2c30"
+    plus-emph-style = "#e1e2e8" "#466058"
+    map-styles = bold purple => syntax "#252937", bold cyan => syntax "#192a32"
     line-numbers-minus-style = "#ffb4ab"
     line-numbers-plus-style = "#9fd3b0"
     line-numbers-zero-style = "#5f6773"
