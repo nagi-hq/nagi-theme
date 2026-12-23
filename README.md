@@ -6,10 +6,10 @@
 <p align="center"><i>Dead calm.</i> A quiet color scheme, dark and light.</p>
 
 <p align="center">
-  <a href="https://github.com/adarsh-67r/nagi-theme/stargazers"><img src="https://img.shields.io/github/stars/adarsh-67r/nagi-theme?colorA=0a131d&colorB=a2c9fd&style=for-the-badge"></a>
-  <a href="https://github.com/adarsh-67r/nagi-theme/issues"><img src="https://img.shields.io/github/issues/adarsh-67r/nagi-theme?colorA=0a131d&colorB=f0b08a&style=for-the-badge"></a>
-  <a href="https://github.com/adarsh-67r/nagi-theme/commits/main"><img src="https://img.shields.io/github/last-commit/adarsh-67r/nagi-theme?colorA=0a131d&colorB=9fd3b0&style=for-the-badge"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/adarsh-67r/nagi-theme?colorA=0a131d&colorB=d6bee4&style=for-the-badge"></a>
+  <a href="https://github.com/nagi-hq/nagi-theme/stargazers"><img src="https://img.shields.io/github/stars/nagi-hq/nagi-theme?colorA=0a131d&colorB=a2c9fd&style=for-the-badge"></a>
+  <a href="https://github.com/nagi-hq/nagi-theme/issues"><img src="https://img.shields.io/github/issues/nagi-hq/nagi-theme?colorA=0a131d&colorB=f0b08a&style=for-the-badge"></a>
+  <a href="https://github.com/nagi-hq/nagi-theme/commits/main"><img src="https://img.shields.io/github/last-commit/nagi-hq/nagi-theme?colorA=0a131d&colorB=9fd3b0&style=for-the-badge"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/nagi-hq/nagi-theme?colorA=0a131d&colorB=d6bee4&style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -61,7 +61,7 @@
 | CSS variables | [ports/css](ports/css/README.md) |
 | Tailwind CSS | [ports/tailwind](ports/tailwind/README.md) |
 
-Nagi started as the theme of the [nagi](https://github.com/adarsh-67r/nagi) Arch + COSMIC setup.
+Nagi started as the theme of the [nagi](https://github.com/nagi-hq/nagi) Arch + COSMIC setup.
 
 ## Palette
 

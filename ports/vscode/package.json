@@ -10,13 +10,13 @@
     "theme": "dark"
   },
   "license": "MIT",
-  "homepage": "https://github.com/adarsh-67r/nagi-theme",
+  "homepage": "https://github.com/nagi-hq/nagi-theme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/adarsh-67r/nagi-theme"
+    "url": "https://github.com/nagi-hq/nagi-theme"
   },
   "bugs": {
-    "url": "https://github.com/adarsh-67r/nagi-theme/issues"
+    "url": "https://github.com/nagi-hq/nagi-theme/issues"
   },
   "engines": {
     "vscode": "^1.80.0"
