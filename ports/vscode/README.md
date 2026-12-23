@@ -19,12 +19,12 @@ Or build it yourself from the [repo](https://github.com/nagi-hq/nagi-theme):
 
 ```sh
 python3 pack.py
-code --install-extension nagi-theme-1.1.0.vsix
+code --install-extension nagi-theme-1.1.1.vsix
 ```
 
 ## Also for
 
-COSMIC, Neovim, kitty, Alacritty, Ghostty, foot, WezTerm, fish, starship, btop, bat, delta, fzf, eza, fastfetch, CSS and Tailwind: see [nagi-theme](https://github.com/nagi-hq/nagi-theme#ports).
+COSMIC, Neovim, Zed, micro, opencode, kitty, Alacritty, Ghostty, foot, WezTerm, zsh, fish, starship, yazi, lazygit, btop, bat, delta, fzf, eza, fastfetch, CSS and Tailwind: see [nagi-theme](https://github.com/nagi-hq/nagi-theme#ports).
 
 ## License
 
